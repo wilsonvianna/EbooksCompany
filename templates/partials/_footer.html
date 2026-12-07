@@ -1,0 +1,42 @@
+<!-- templates/partials/_footer.html -->
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-4">
+            <h5>Sobre nós</h5>
+            <p class="text-white-50">
+                Oferecemos produtos com qualidade, preço justo e entrega confiável.
+            </p>
+        </div>
+
+        <div class="col-md-4">
+            <h5>Links</h5>
+            <ul class="list-unstyled">
+                <li>
+                    <a href="{#% url 'sobre' %#}" class="text-white-50">Sobre</a>
+                </li>
+                <li>
+                    <a href="{#% url 'termos' %#}" class="text-white-50">Termos de uso</a>
+                </li>
+                <li>
+                    <a href="{#% url 'privacidade' %#}" class="text-white-50">
+                        Política de privacidade
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-4">
+            <h5>Contato</h5>
+            <p class="text-white-50 mb-0">
+                contato@minhaloja.com<br>
+                (24) 99999-9999
+            </p>
+        </div>
+    </div>
+
+    <hr class="border-secondary">
+
+    <p class="text-center text-white-50 mb-0">
+        &copy; {% now "Y" %} EbooksPages Store. Todos os direitos reservados.
+    </p>
+</div>

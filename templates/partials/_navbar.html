@@ -1,0 +1,106 @@
+<!-- templates/partials/_navbar.html -->
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-light ">
+    <div class="container">
+        <a class="navbar-brand" href="{#% url 'paginas:home' %#}">
+            <!--
+            <img
+                src="{% static 'images/logo.png' %}"
+                alt="Logo da Minha Loja"
+                height="30"
+                class="me-2"
+            >
+            -->
+            Ebooks Store
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarPrincipal"
+            aria-controls="navbarPrincipal"
+            aria-expanded="false"
+            aria-label="Alternar navegação"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarPrincipal">
+            
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{#% url 'paginas:home' %#}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{#% url 'produtos:lista' %#}">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{#% url 'contato' %#}">Blog</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Pages
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Pages 1</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">Pages 2</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+            
+            <!-- Redes Sociais -->
+            <div class="col-7 text-end p-3">
+
+                <a href="https://www.facebook.com/" target="_blank" title="Acesse o nosso Facebook"
+                    class="btn btn-sm btn btn-light">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://www.twitter.com/" target="_blank" title="Acesse o nosso Instagram"
+                    class="btn btn-sm btn btn-light">
+                    <i class="fa-brands fa-square-twitter"></i>
+                </a>
+
+                <a href="https://www.instagram.com/" target="_blank" title="Acesse o nosso Instagram"
+                    class="btn btn-sm btn btn-light">
+                    <i class="fa-brands fa-square-instagram"></i>
+                </a>
+
+                <a href="https://br.linkedin.com/" target="_blank" title="Acesse o nosso Linkedin"
+                    class="btn btn-sm btn btn-light">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+
+            </div>
+
+            <ul class="navbar-nav ms-auto">              
+
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{#% url 'perfil' %#}">
+                            <i class="fa-solid fa-user"></i>Olá, {{ user.get_short_name|default:user.username }}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{#% url 'logout' %#}">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sair
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{#% url 'login' %#}">
+                            Entrar
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+
+        </div>
+    </div>
+</nav>
