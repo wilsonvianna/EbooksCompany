@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %} {{ page_title }} | Pé na Estrada{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <h1 class="mb-4">{{ page_title }}</h1>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {{ form|crispy }}
+                
+                <button type="submit" class="btn btn-primary">
+                        {{ submit_label }}
+                </button>
+                
+                <a href="{% url 'produtos:produtos_listar' %}" 
+                    class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+
+
+            </form>
+        </div>
+    </div>
+{% endblock %}

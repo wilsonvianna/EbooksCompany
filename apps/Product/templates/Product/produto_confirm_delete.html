@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Remover produto | Pé na Estrada{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Remover produto</h1>
+    
+    {% if delete_error %}
+        <div class="alert alert-danger" role="alert">{{ delete_error }}</div>
+    {% endif %}
+
+    <p>Tem certeza de que deseja remover o produto <strong>{{ produto.nome }}</strong>?</p>
+    <p>Avaliações associadas ao produto também serão removidas.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+        <a href="{% url 'produtos:produtos_listar' %}" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ produto.nome }} | Pé na Estrada{% endblock %}
+
+{% block content %}
+    <!-- Conteúdo do produto -->
+    <h1 class="mb-4">{{ produto.nome }}</h1>
+
+    <!-- Imagem do produto -->
+    {% if produto.imagem %}
+        <img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}" class="img-thumbnail mb-3" width="240">
+    {% else %}
+        <img src="{% static 'produtos/imagem-padrao.svg' %}" 
+            alt="Imagem ilustrativa para {{ produto.nome }}" 
+            class="img-thumbnail mb-3" width="240">
+    {% endif %}
+
+    <!-- Detalhes do produto -->
+    <dl>
+        <dt>Categoria</dt><dd>{{ produto.categoria.nome }}</dd>
+        <dt>Descrição</dt><dd>{{ produto.descricao|default:"Não informada" }}</dd>
+        <dt>Preço</dt><dd>R$ {{ produto.preco|floatformat:2 }}</dd>
+        <dt>Quantidade em estoque</dt><dd>{{ produto.quantidade_estoque }}</dd>
+        <dt>Criado em</dt><dd>{{ produto.criado_em }}</dd>
+        <dt>Atualizado em</dt><dd>{{ produto.atualizado_em }}</dd>
+    </dl>
+    
+
+    <!-- Botões de ação -->
+    <a href="{% url 'produtos:lista' %}" 
+        class="btn btn-outline-secondary">Voltar ao catálogo</a>
+    
+    {% if perms.produtos.change_produto %}
+        <a href="{% url 'produtos:editar' produto.pk %}" 
+            class="btn btn-outline-primary">Editar</a>
+    {% endif %}
+    
+    {% if perms.produtos.delete_produto %}
+        <a href="{% url 'produtos:remover' produto.pk %}" 
+        class="btn btn-outline-danger">Remover</a>
+    {% endif %}
+{% endblock %}
