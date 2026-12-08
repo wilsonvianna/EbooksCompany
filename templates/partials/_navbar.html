@@ -1,106 +1,71 @@
-<!-- templates/partials/_navbar.html -->
-{% load static %}
-<nav class="navbar navbar-expand-lg navbar-light ">
-    <div class="container">
-        <a class="navbar-brand" href="{#% url 'paginas:home' %#}">
-            <!--
-            <img
-                src="{% static 'images/logo.png' %}"
-                alt="Logo da Minha Loja"
-                height="30"
-                class="me-2"
-            >
-            -->
-            Ebooks Store
+<nav class="site-nav" aria-label="Navegação principal">
+    <div class="site-nav__inner">
+        <a class="brand" href="{% url 'EbooksPages:home' %}" aria-label="Ebooks Company - início">
+            <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                    <path d="M5 8.5 16 3l11 5.5-11 5.5L5 8.5Z"></path>
+                    <path d="m5 13 11 5.5L27 13M5 17.5 16 23l11-5.5"></path>
+                </svg>
+            </span>
+            <span>Ebooks<span class="brand__accent">Company</span></span>
         </a>
 
-        <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarPrincipal"
-            aria-controls="navbarPrincipal"
-            aria-expanded="false"
-            aria-label="Alternar navegação"
-        >
-            <span class="navbar-toggler-icon"></span>
+        <button class="site-nav__toggle" type="button" data-bs-toggle="collapse"
+            data-bs-target="#mainNavigation" aria-controls="mainNavigation"
+            aria-expanded="false" aria-label="Abrir menu">
+            <span></span><span></span><span></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="navbarPrincipal">
-            
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="{#% url 'paginas:home' %#}">Home</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{#% url 'produtos:lista' %#}">About</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{#% url 'contato' %#}">Blog</a>
-                </li>
-
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Pages
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Pages 1</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="#">Pages 2</a></li>
-                    </ul>
-                </li>
-
-            </ul>
-            
-            <!-- Redes Sociais -->
-            <div class="col-7 text-end p-3">
-
-                <a href="https://www.facebook.com/" target="_blank" title="Acesse o nosso Facebook"
-                    class="btn btn-sm btn btn-light">
-                    <i class="fa-brands fa-facebook-f"></i>
-                </a>
-
-                <a href="https://www.twitter.com/" target="_blank" title="Acesse o nosso Instagram"
-                    class="btn btn-sm btn btn-light">
-                    <i class="fa-brands fa-square-twitter"></i>
-                </a>
-
-                <a href="https://www.instagram.com/" target="_blank" title="Acesse o nosso Instagram"
-                    class="btn btn-sm btn btn-light">
-                    <i class="fa-brands fa-square-instagram"></i>
-                </a>
-
-                <a href="https://br.linkedin.com/" target="_blank" title="Acesse o nosso Linkedin"
-                    class="btn btn-sm btn btn-light">
-                    <i class="fa-brands fa-linkedin"></i>
-                </a>
-
+        <div class="collapse site-nav__menu" id="mainNavigation">
+            <div class="site-nav__links">
+                <a href="{% url 'EbooksPages:home' %}">Início</a>
+                <a href="{% url 'EbooksPages:home' %}#sobre">Sobre</a>
+                <a href="{% url 'product:list' %}">Ebooks</a>
+                <div class="site-nav__dropdown">
+                    <button class="site-nav__dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        Páginas <span aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="{% url 'EbooksPages:home' %}#inicio">Início</a>
+                        <a class="dropdown-item" href="{% url 'product:list' %}">Todos os ebooks</a>
+                        <a class="dropdown-item" href="{% url 'EbooksPages:home' %}#sobre">Sobre a loja</a>
+                    </div>
+                </div>
+                <span class="site-nav__cart" aria-label="Carrinho vazio">Carrinho (0)</span>
             </div>
 
-            <ul class="navbar-nav ms-auto">              
+            <div class="site-nav__actions">
+                <div class="site-nav__social" aria-label="Redes sociais">
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                    </a>
+                </div>
 
                 {% if user.is_authenticated %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{#% url 'perfil' %#}">
-                            <i class="fa-solid fa-user"></i>Olá, {{ user.get_short_name|default:user.username }}
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{#% url 'logout' %#}">
-                            <i class="fa-solid fa-right-from-bracket"></i> Sair
-                        </a>
-                    </li>
+                    <div class="site-nav__account">
+                        <span class="site-nav__greeting">
+                            Olá, {{ user.get_short_name|default:user.username }}
+                        </span>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button class="site-nav__logout" type="submit">Sair</button>
+                        </form>
+                    </div>
                 {% else %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{#% url 'login' %#}">
-                            Entrar
-                        </a>
-                    </li>
+                    <a class="site-nav__login" href="{% url 'login' %}">Entrar</a>
                 {% endif %}
-            </ul>
-
+                <a class="button button--dark site-nav__cta"
+                    href="{% url 'product:list' %}">
+                    Leia agora <span aria-hidden="true">↗</span>
+                </a>
+            </div>
         </div>
     </div>
 </nav>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="560" viewBox="0 0 640 560" fill="none">
+  <defs>
+    <linearGradient id="cover" x1="220" y1="91" x2="412" y2="438" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F34A5A"/>
+      <stop offset=".48" stop-color="#C92538"/>
+      <stop offset="1" stop-color="#861727"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="174" y1="105" x2="216" y2="425" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9D1D2D"/>
+      <stop offset="1" stop-color="#5F111D"/>
+    </linearGradient>
+    <linearGradient id="pages" x1="226" y1="406" x2="474" y2="424" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF8"/>
+      <stop offset=".7" stop-color="#E8DAD3"/>
+      <stop offset="1" stop-color="#C9AAA3"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="245" y1="160" x2="411" y2="332" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF0BF"/>
+      <stop offset=".5" stop-color="#E9C879"/>
+      <stop offset="1" stop-color="#C99A49"/>
+    </linearGradient>
+    <filter id="shadow" x="85" y="35" width="480" height="490" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="13"/>
+      <feOffset dx="9" dy="18"/>
+      <feComposite in2="SourceAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.18 0 0 0 0 0.025 0 0 0 0 0.045 0 0 0 .4 0"/>
+      <feBlend in2="BackgroundImageFix" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow" result="shape"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <path d="m218 401 232 48 25-16-233-48-24 16Z" fill="url(#pages)"/>
+    <path d="m220 410 230 48v-7l-229-49-1 8Z" fill="#BDA9A4"/>
+    <path d="m229 417 215 45" stroke="#C9B9B2" stroke-width="2"/>
+    <path d="m238 414 211 44" stroke="#FFFEF9" stroke-width="2"/>
+
+    <path d="m178 112 40-21v320l-41 19 1-318Z" fill="url(#spine)"/>
+    <path d="m185 119 26-14v300l-27 13 1-299Z" stroke="#E99AA0" stroke-opacity=".42" stroke-width="2"/>
+    <path d="m178 143 40-20M178 390l40-20" stroke="#F0C878" stroke-opacity=".72" stroke-width="3"/>
+
+    <path d="m218 91 232 49v309l-232-48V91Z" fill="url(#cover)"/>
+    <path d="m218 91 232 49v309l-232-48V91Z" fill="white" fill-opacity=".035"/>
+    <path d="m231 109 207 44v273l-207-43V109Z" stroke="url(#foil)" stroke-opacity=".76" stroke-width="1.5"/>
+    <path d="m218 91 232 49-13 13-207-44-12-18Z" fill="white" fill-opacity=".1"/>
+
+    <g transform="rotate(12 334 264)">
+      <text x="252" y="165" fill="#FFE9B3" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="2">EBOOKS COMPANY  •  SÉRIE INSPIRA</text>
+      <path d="M253 180h160" stroke="#E8C578" stroke-opacity=".8"/>
+      <path d="M322 203c-13-15-34-12-34 5 0 13 18 24 34 36 16-12 34-23 34-36 0-17-21-20-34-5Z" stroke="url(#foil)" stroke-width="2"/>
+      <path d="M322 201v43m-22-20 22 17 22-17" stroke="url(#foil)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="251" y="286" fill="#FFF9F0" font-family="Arial, sans-serif" font-size="25" font-weight="800" letter-spacing=".2">IDEIAS QUE</text>
+      <text x="251" y="316" fill="#FFE7B0" font-family="Arial, sans-serif" font-size="25" font-weight="800" letter-spacing=".2">TRANSFORMAM</text>
+      <text x="253" y="339" fill="#FFF7ED" fill-opacity=".88" font-family="Arial, sans-serif" font-size="8" font-weight="600" letter-spacing="1.4">UM GUIA PARA IR MAIS LONGE</text>
+      <path d="M253 355h160" stroke="#E8C578" stroke-opacity=".65"/>
+      <circle cx="258" cy="374" r="2" fill="#F5D99A"/>
+      <circle cx="267" cy="374" r="2" fill="#F5D99A" fill-opacity=".7"/>
+      <circle cx="276" cy="374" r="2" fill="#F5D99A" fill-opacity=".45"/>
+    </g>
+
+    <path d="m450 140 25-14v307l-25 16V140Z" fill="#6F1422" fill-opacity=".4"/>
+    <path d="m218 401 232 48" stroke="#FFF1CE" stroke-opacity=".78" stroke-width="2"/>
+    <path d="m178 112 40-21v11l-40 21v-11Z" fill="#F27A7F"/>
+  </g>
+</svg>

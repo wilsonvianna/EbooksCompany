@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ ebook.title }} | Ebooks Company{% endblock %}
+{% block meta_description %}{{ ebook.description|truncatechars:155 }}{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/catalog.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+    <article class="ebook-detail">
+        <a class="ebook-detail__back" href="{% url 'product:list' %}">← Voltar ao catálogo</a>
+        <div class="ebook-detail__layout">
+            <div class="ebook-detail__cover">
+                {% if ebook.cover %}
+                    <img src="{{ ebook.cover.url }}" alt="Capa do ebook {{ ebook.title }}">
+                {% else %}
+                    <img src="{% static 'images/ebook-cover.svg' %}?v=2" alt="Capa ilustrativa do ebook {{ ebook.title }}">
+                {% endif %}
+            </div>
+            <div class="ebook-detail__content">
+                <span class="eyebrow eyebrow--primary">{{ ebook.get_category_display }}</span>
+                <h1>{{ ebook.title }}</h1>
+                <p class="ebook-detail__description">{{ ebook.description|linebreaksbr }}</p>
+                <div class="ebook-detail__purchase">
+                    <strong>R$ {{ ebook.price|floatformat:2 }}</strong>
+                    <p>Formato digital · Acesso após a confirmação da compra</p>
+                    <button class="button button--dark" type="button" disabled>
+                        Em breve <span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </article>
+{% endblock %}

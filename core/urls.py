@@ -19,6 +19,7 @@ from django.contrib.auth import views as auth_views
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path, include
+from django.views.generic import RedirectView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -31,7 +32,8 @@ urlpatterns = [
     path("accounts/logout/", auth_views.LogoutView.as_view(), name="logout"),
     
     path("EbooksPages/", include("apps.EbooksPages.urls")),
-    path("Product/", include("apps.Product.urls")),
+    path("ebooks/", include("apps.Product.urls")),
+    path("Product/", RedirectView.as_view(url="/ebooks/", permanent=True)),
     #path("User/", include("apps.User.urls")),
 ]
 

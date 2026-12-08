@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Catálogo de ebooks | Ebooks Company{% endblock %}
+{% block meta_description %}Explore os ebooks da Ebooks Company por tema e encontre sua próxima leitura.{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/catalog.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+    <section class="catalog-page" aria-labelledby="catalog-title">
+        <header class="catalog-heading">
+            <span class="eyebrow eyebrow--primary">Biblioteca digital</span>
+            <h1 id="catalog-title">Encontre sua próxima <span>grande ideia.</span></h1>
+            <p>Explore leituras práticas para aprender no seu ritmo e colocar novos planos em movimento.</p>
+        </header>
+
+        <nav class="catalog-categories" aria-label="Filtrar ebooks por categoria">
+            <a class="category-chip{% if not selected_category %} is-active{% endif %}"
+                href="{% url 'product:list' %}">Todos</a>
+            {% for value, label in categories %}
+                <a class="category-chip{% if selected_category == value %} is-active{% endif %}"
+                    href="{% url 'product:list' %}?categoria={{ value }}">{{ label }}</a>
+            {% endfor %}
+        </nav>
+
+        <div class="catalog-grid">
+            {% for ebook in ebooks %}
+                <article class="ebook-card">
+                    <a class="ebook-card__cover" href="{% url 'product:detail' ebook.slug %}">
+                        {% if ebook.cover %}
+                            <img src="{{ ebook.cover.url }}" alt="Capa do ebook {{ ebook.title }}">
+                        {% else %}
+                            <img src="{% static 'images/ebook-cover.svg' %}?v=2" alt="Capa ilustrativa do ebook {{ ebook.title }}">
+                        {% endif %}
+                        <span class="ebook-card__category">{{ ebook.get_category_display }}</span>
+                    </a>
+                    <div class="ebook-card__body">
+                        <h2><a href="{% url 'product:detail' ebook.slug %}">{{ ebook.title }}</a></h2>
+                        <p>{{ ebook.description|truncatewords:20 }}</p>
+                        <div class="ebook-card__footer">
+                            <strong>R$ {{ ebook.price|floatformat:2 }}</strong>
+                            <a class="button button--dark" href="{% url 'product:detail' ebook.slug %}">
+                                Ver ebook <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="catalog-empty">
+                    <span class="catalog-empty__icon" aria-hidden="true">✦</span>
+                    <h2>{% if selected_category %}Ainda não há ebooks nesta categoria.{% else %}Estamos preparando nossa biblioteca.{% endif %}</h2>
+                    <p>Volte em breve para descobrir novos títulos e ideias para sua próxima leitura.</p>
+                    {% if selected_category %}
+                        <a class="button button--dark" href="{% url 'product:list' %}">Ver todos os ebooks</a>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if is_paginated %}
+            <nav class="catalog-pagination" aria-label="Paginação do catálogo">
+                {% if page_obj.has_previous %}
+                    <a class="button button--dark" href="?page={{ page_obj.previous_page_number }}{% if selected_category %}&categoria={{ selected_category }}{% endif %}">Anterior</a>
+                {% endif %}
+                <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a class="button button--dark" href="?page={{ page_obj.next_page_number }}{% if selected_category %}&categoria={{ selected_category }}{% endif %}">Próxima</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </section>
+{% endblock %}

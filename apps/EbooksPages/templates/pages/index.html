@@ -1,7 +1,31 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}Home | Ebooks Store{% endblock %}
+{% block title %}Ebooks Company | Conhecimento para ir mais longe{% endblock %}
+{% block meta_description %}Ebooks selecionados para transformar ideias em conhecimento e conhecimento em ação.{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}?v=3">
+{% endblock %}
+
+{% block main_class %}home-main{% endblock %}
 
 {% block content %}
-    <h1>Ebooks Store</h1>
+    {% include 'partials/__main.html' %}
+{% endblock %}
+
+{% block footer %}
+    <div class="footer-content">
+        <a class="brand brand--footer" href="#inicio">
+            <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                    <path d="M5 8.5 16 3l11 5.5-11 5.5L5 8.5Z"></path>
+                    <path d="m5 13 11 5.5L27 13M5 17.5 16 23l11-5.5"></path>
+                </svg>
+            </span>
+            <span>Ebooks<span class="brand__accent">Company</span></span>
+        </a>
+        <p>Conhecimento para transformar ideias em novos caminhos.</p>
+        <span class="footer-content__copyright">&copy; {% now "Y" %} Ebooks Company. Todos os direitos reservados.</span>
+    </div>
 {% endblock %}

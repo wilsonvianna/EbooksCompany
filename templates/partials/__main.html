@@ -1,0 +1,116 @@
+{% load static %}
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="hero__copy">
+        <span class="eyebrow"><span class="eyebrow__dot"></span> Conhecimento que acompanha você</span>
+        <h1 id="hero-title">
+            <span class="hero__title-line">Ideias que</span>
+            <span class="hero__title-line">transformam.</span>
+            <span class="hero__title-line hero__title-accent">Conhecimento</span>
+            <span class="hero__title-line hero__title-accent">que fica.</span>
+        </h1>
+        <p class="hero__description">
+            Descubra ebooks feitos para inspirar novas ideias, desenvolver habilidades
+            e ajudar você a dar o próximo passo.
+        </p>
+        <div class="hero__actions">
+            <a class="button button--dark" href="{% url 'product:list' %}">
+                Conheça a coleção <span aria-hidden="true">↗</span>
+            </a>
+            <a class="text-link" href="#sobre">Por que ler com a gente? <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero__proof">
+            <span class="hero__proof-icon" aria-hidden="true">✓</span>
+            <span>Leitura prática para suas ideias saírem do papel</span>
+        </div>
+    </div>
+
+    <div class="hero__art">
+        <span class="hero__orbit hero__orbit--one"></span>
+        <span class="hero__orbit hero__orbit--two"></span>
+        <img class="hero__ebook-image" src="{% static 'images/ebook-cover.svg' %}?v=2"
+            alt="Livro vermelho estilizado de capa dura com detalhes dourados e o título Ideias que transformam">
+        <div class="art-note art-note--top"><span>01</span> novos caminhos</div>
+        <div class="art-note art-note--bottom">Ler. Aprender. Fazer acontecer.</div>
+    </div>
+</section>
+
+<section class="collection section-shell" id="colecao" aria-labelledby="collection-title">
+    <div class="section-heading">
+        <span class="eyebrow eyebrow--primary">Uma coleção para cada etapa</span>
+        <h2 id="collection-title">Aprenda algo novo. <span>Leve com você.</span></h2>
+        <p>Conteúdos diretos ao ponto, para aprender no seu ritmo e aplicar no seu dia a dia.</p>
+    </div>
+
+    <div class="topic-grid">
+        <article class="topic-card">
+            <span class="topic-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M5 6.5h8a4 4 0 0 1 4 4v15a4 4 0 0 0-4-4H5zM27 6.5h-8a4 4 0 0 0-2 0"></path><path d="M17 10.5v15a4 4 0 0 1 4-4h6v-15h-8"></path></svg>
+            </span>
+            <span class="topic-card__number">01</span>
+            <h3>Marketing & negócios</h3>
+            <p>Estratégias e ideias para comunicar melhor e fazer projetos crescerem.</p>
+            <a href="{% url 'product:list' %}?categoria=business" aria-label="Ver ebooks de Marketing e negócios">Ver ebooks <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="topic-card">
+            <span class="topic-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M16 4v24M4 16h24M7.5 7.5l17 17m0-17-17 17"></path><circle cx="16" cy="16" r="10"></circle></svg>
+            </span>
+            <span class="topic-card__number">02</span>
+            <h3>Desenvolvimento pessoal</h3>
+            <p>Hábitos, foco e novas perspectivas para evoluir um passo de cada vez.</p>
+            <a href="{% url 'product:list' %}?categoria=personal" aria-label="Ver ebooks de Desenvolvimento pessoal">Ver ebooks <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="topic-card">
+            <span class="topic-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="4"></rect><path d="m11 21 4-10 6 10m-8-4h6"></path></svg>
+            </span>
+            <span class="topic-card__number">03</span>
+            <h3>Tecnologia & inovação</h3>
+            <p>Explore ferramentas, tendências e conceitos que movem o futuro.</p>
+            <a href="{% url 'product:list' %}?categoria=technology" aria-label="Ver ebooks de Tecnologia e inovação">Ver ebooks <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="topic-card">
+            <span class="topic-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M16 4 28 26H4L16 4Z"></path><path d="M16 12v6m0 4h.01"></path></svg>
+            </span>
+            <span class="topic-card__number">04</span>
+            <h3>Carreira & produtividade</h3>
+            <p>Organize sua rotina, desenvolva competências e avance com intenção.</p>
+            <a href="{% url 'product:list' %}?categoria=career" aria-label="Ver ebooks de Carreira e produtividade">Ver ebooks <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="topic-card">
+            <span class="topic-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M16 4v24M7.5 8.5l17 15m0-15-17 15"></path><circle cx="16" cy="16" r="11"></circle></svg>
+            </span>
+            <span class="topic-card__number">05</span>
+            <h3>Criatividade & ideias</h3>
+            <p>Inspire-se, experimente novos caminhos e dê forma ao que imagina.</p>
+            <a href="{% url 'product:list' %}?categoria=creativity" aria-label="Ver ebooks de Criatividade e ideias">Ver ebooks <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="topic-card">
+            <span class="topic-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M6 25V12l10-7 10 7v13H6Z"></path><path d="M12 25v-8h8v8M10 13h.01M16 13h.01M22 13h.01"></path></svg>
+            </span>
+            <span class="topic-card__number">06</span>
+            <h3>Empreendedorismo</h3>
+            <p>Conhecimento acessível para tirar planos do papel e construir seu caminho.</p>
+            <a href="{% url 'product:list' %}?categoria=entrepreneurship" aria-label="Ver ebooks de Empreendedorismo">Ver ebooks <span aria-hidden="true">↗</span></a>
+        </article>
+    </div>
+</section>
+
+<section class="closing" id="sobre" aria-labelledby="closing-title">
+    <div class="closing__content">
+        <span class="eyebrow">Seu próximo capítulo começa aqui</span>
+        <h2 id="closing-title">Uma boa leitura pode mudar o rumo de uma ideia.</h2>
+        <p>Encontre inspiração para aprender, criar e seguir em frente.</p>
+        <a class="button button--light" href="{% url 'product:list' %}">Explorar ebooks <span aria-hidden="true">↗</span></a>
+    </div>
+    <span class="closing__shape closing__shape--one" aria-hidden="true"></span>
+    <span class="closing__shape closing__shape--two" aria-hidden="true"></span>
+</section>

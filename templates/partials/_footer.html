@@ -1,42 +1,27 @@
-<!-- templates/partials/_footer.html -->
-<div class="container py-4">
-    <div class="row">
-        <div class="col-md-4">
-            <h5>Sobre nós</h5>
-            <p class="text-white-50">
-                Oferecemos produtos com qualidade, preço justo e entrega confiável.
-            </p>
-        </div>
-
-        <div class="col-md-4">
-            <h5>Links</h5>
-            <ul class="list-unstyled">
-                <li>
-                    <a href="{#% url 'sobre' %#}" class="text-white-50">Sobre</a>
-                </li>
-                <li>
-                    <a href="{#% url 'termos' %#}" class="text-white-50">Termos de uso</a>
-                </li>
-                <li>
-                    <a href="{#% url 'privacidade' %#}" class="text-white-50">
-                        Política de privacidade
-                    </a>
-                </li>
-            </ul>
-        </div>
-
-        <div class="col-md-4">
-            <h5>Contato</h5>
-            <p class="text-white-50 mb-0">
-                contato@minhaloja.com<br>
-                (24) 99999-9999
-            </p>
-        </div>
+<div class="site-footer">
+    <div class="site-footer__brand">
+        <a class="brand brand--footer" href="{% url 'EbooksPages:home' %}">
+            <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                    <path d="M5 8.5 16 3l11 5.5-11 5.5L5 8.5Z"></path>
+                    <path d="m5 13 11 5.5L27 13M5 17.5 16 23l11-5.5"></path>
+                </svg>
+            </span>
+            <span>Ebooks<span class="brand__accent">Company</span></span>
+        </a>
+        <p>Leituras digitais para transformar conhecimento em novas possibilidades.</p>
     </div>
 
-    <hr class="border-secondary">
+    <nav class="site-footer__links" aria-label="Links do rodapé">
+        <a href="{% url 'EbooksPages:home' %}">Início</a>
+        <a href="{% url 'product:list' %}">Catálogo de ebooks</a>
+        <a href="{% url 'EbooksPages:home' %}#sobre">Sobre a loja</a>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'login' %}">Entrar</a>
+        {% endif %}
+    </nav>
 
-    <p class="text-center text-white-50 mb-0">
-        &copy; {% now "Y" %} EbooksPages Store. Todos os direitos reservados.
+    <p class="site-footer__copyright">
+        &copy; {% now "Y" %} Ebooks Company. Todos os direitos reservados.
     </p>
 </div>

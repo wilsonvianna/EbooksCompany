@@ -1,8 +1,9 @@
 from django.urls import path
-from django.shortcuts import render
+from .views import EbookDetailView, EbookListView
 
-app_name = "apps.Product"
+app_name = "product"
 
 urlpatterns = [
-    path("", lambda request: render(request, "products/index.html"), name="list"),
+    path("", EbookListView.as_view(), name="list"),
+    path("<slug:slug>/", EbookDetailView.as_view(), name="detail"),
 ]
