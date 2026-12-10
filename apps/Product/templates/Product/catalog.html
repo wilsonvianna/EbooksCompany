@@ -5,7 +5,7 @@
 {% block meta_description %}Explore os ebooks da Ebooks Company por tema e encontre sua próxima leitura.{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/catalog.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/catalog.css' %}?v=3">
 {% endblock %}
 
 {% block content %}
@@ -44,6 +44,21 @@
                             <a class="button button--dark" href="{% url 'product:detail' ebook.slug %}">
                                 Ver ebook <span aria-hidden="true">↗</span>
                             </a>
+                        </div>
+                        <div class="ebook-card__actions">
+                            <form method="post" action="{% url 'shopping:add_to_cart' ebook.slug %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <button class="button button--dark" type="submit">Adicionar ao carrinho</button>
+                            </form>
+                            <form method="post" action="{% url 'shopping:add_to_favorites' ebook.slug %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <button class="button button--light ebook-card__favorite" type="submit"
+                                    aria-label="Adicionar {{ ebook.title }} aos favoritos">
+                                    <span aria-hidden="true">♡</span> Favoritar
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </article>

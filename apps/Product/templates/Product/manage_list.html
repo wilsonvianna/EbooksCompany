@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Gerenciar ebooks | Ebooks Company{% endblock %}
+{% block meta_description %}Gerencie os ebooks publicados na Ebooks Company.{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/product-admin.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+    <section class="product-admin" aria-labelledby="product-admin-title">
+        <header class="product-admin__heading">
+            <div>
+                <span class="eyebrow eyebrow--primary">Área administrativa</span>
+                <h1 id="product-admin-title">Gerenciar <span>ebooks.</span></h1>
+                <p>Cadastre novos títulos, atualize informações e controle o que aparece no catálogo.</p>
+            </div>
+            <a class="button button--dark" href="{% url 'product:create' %}">
+                <span aria-hidden="true">＋</span> Adicionar ebook
+            </a>
+        </header>
+
+        <div class="product-admin__summary" aria-label="Resumo dos ebooks">
+            <div>
+                <span class="product-admin__summary-icon" aria-hidden="true">▤</span>
+                <span><strong>{{ ebooks|length }}</strong><small>ebooks cadastrados</small></span>
+            </div>
+            <div>
+                <span class="product-admin__summary-icon product-admin__summary-icon--active" aria-hidden="true">✓</span>
+                <span><strong>{{ active_count }}</strong><small>publicados</small></span>
+            </div>
+            <div>
+                <span class="product-admin__summary-icon product-admin__summary-icon--inactive" aria-hidden="true">Ⅱ</span>
+                <span><strong>{{ inactive_count }}</strong><small>rascunhos</small></span>
+            </div>
+        </div>
+
+        <div class="product-admin__table-wrap">
+            <table class="product-admin__table">
+                <thead>
+                    <tr>
+                        <th scope="col">Ebook</th>
+                        <th scope="col">Categoria</th>
+                        <th scope="col">Preço</th>
+                        <th scope="col">Status</th>
+                        <th scope="col"><span class="visually-hidden">Ações</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ebook in ebooks %}
+                        <tr>
+                            <td>
+                                <div class="product-admin__ebook">
+                                    {% if ebook.cover %}
+                                        <img src="{{ ebook.cover.url }}" alt="" class="product-admin__cover">
+                                    {% else %}
+                                        <img src="{% static 'images/ebook-cover.svg' %}" alt="" class="product-admin__cover">
+                                    {% endif %}
+                                    <span>
+                                        <strong>{{ ebook.title }}</strong>
+                                        <small>{{ ebook.slug }}</small>
+                                    </span>
+                                </div>
+                            </td>
+                            <td>{{ ebook.get_category_display }}</td>
+                            <td class="product-admin__price">R$ {{ ebook.price|floatformat:2 }}</td>
+                            <td>
+                                {% if ebook.is_active %}
+                                    <span class="product-admin__status product-admin__status--active">Publicado</span>
+                                {% else %}
+                                    <span class="product-admin__status product-admin__status--inactive">Rascunho</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="product-admin__actions">
+                                    <a href="{% url 'product:update' ebook.slug %}">Editar</a>
+                                    <a class="product-admin__delete" href="{% url 'product:delete' ebook.slug %}">Excluir</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5">
+                                <div class="product-admin__empty">
+                                    <h2>Nenhum ebook cadastrado</h2>
+                                    <p>Adicione o primeiro título para começar a montar sua biblioteca.</p>
+                                    <a class="button button--dark" href="{% url 'product:create' %}">Adicionar ebook</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

@@ -23,7 +23,7 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" rel="stylesheet" >
     
     <!-- CSS do projeto -->
-    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=4">
 
     <!-- Espaço para CSS específico de uma página -->
     {% block extra_css %}{% endblock %}
@@ -35,6 +35,18 @@
             {% include 'partials/_navbar.html' %}
         {% endblock %}
     </header>
+
+    {% if messages %}
+        <div class="site-messages" role="status" aria-live="polite">
+            {% for message in messages %}
+                <div class="alert alert-dismissible fade show site-message{% if message.tags %} site-message--{{ message.tags }}{% endif %}">
+                    {{ message }}
+                    <button class="btn-close" type="button" data-bs-dismiss="alert"
+                        aria-label="Fechar aviso"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
 
     <main class="{% block main_class %}container my-4{% endblock %}">
         {% block content %}

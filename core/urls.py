@@ -33,8 +33,9 @@ urlpatterns = [
     
     path("EbooksPages/", include("apps.EbooksPages.urls")),
     path("ebooks/", include("apps.Product.urls")),
+    path("users/", include("apps.users.urls")),
+    path("shopping/", include("apps.shopping.urls")),
     path("Product/", RedirectView.as_view(url="/ebooks/", permanent=True)),
-    #path("User/", include("apps.User.urls")),
 ]
 
 # Aula 13

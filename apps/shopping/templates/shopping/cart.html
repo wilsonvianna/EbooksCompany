@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Meu carrinho | Ebooks Company{% endblock %}
+{% block meta_description %}Confira os ebooks adicionados ao seu carrinho.{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/shopping.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+    <section class="shopping-page" aria-labelledby="cart-title">
+        <header class="shopping-heading">
+            <span class="eyebrow eyebrow--primary">Sua próxima leitura</span>
+            <h1 id="cart-title">Meu <span>carrinho.</span></h1>
+            <p>Revise os ebooks que você quer levar para sua biblioteca.</p>
+        </header>
+
+        {% if cart_items %}
+            <div class="shopping-layout">
+                <div class="shopping-list">
+                    {% for item in cart_items %}
+                        <article class="shopping-item">
+                            <a class="shopping-item__cover" href="{% url 'product:detail' item.ebook.slug %}">
+                                {% if item.ebook.cover %}
+                                    <img src="{{ item.ebook.cover.url }}" alt="Capa de {{ item.ebook.title }}">
+                                {% else %}
+                                    <img src="{% static 'images/ebook-cover.svg' %}" alt="">
+                                {% endif %}
+                            </a>
+                            <div class="shopping-item__details">
+                                <span class="eyebrow eyebrow--primary">{{ item.ebook.get_category_display }}</span>
+                                <h2><a href="{% url 'product:detail' item.ebook.slug %}">{{ item.ebook.title }}</a></h2>
+                                <p>Ebook digital · Acesso após a confirmação da compra</p>
+                                <form method="post" action="{% url 'shopping:remove_from_cart' item.pk %}">
+                                    {% csrf_token %}
+                                    <button class="shopping-item__remove" type="submit">Remover</button>
+                                </form>
+                            </div>
+                            <strong class="shopping-item__price">R$ {{ item.ebook.price|floatformat:2 }}</strong>
+                        </article>
+                    {% endfor %}
+                    <a class="shopping-continue" href="{% url 'product:list' %}">← Continuar explorando</a>
+                </div>
+
+                <aside class="shopping-summary" aria-label="Resumo do carrinho">
+                    <h2>Resumo do pedido</h2>
+                    <div class="shopping-summary__line">
+                        <span>{{ cart_items|length }} ebook(s)</span>
+                        <strong>R$ {{ cart_total|floatformat:2 }}</strong>
+                    </div>
+                    <div class="shopping-summary__total">
+                        <span>Total</span>
+                        <strong>R$ {{ cart_total|floatformat:2 }}</strong>
+                    </div>
+                    <p>Pagamento seguro via Mercado Pago. O acesso digital é liberado após a confirmação.</p>
+                    {% if checkout_ready %}
+                        <form method="post" action="{% url 'shopping:checkout' %}">
+                            {% csrf_token %}
+                            <button class="button button--dark shopping-summary__button" type="submit">
+                                Finalizar compra <span aria-hidden="true">↗</span>
+                            </button>
+                        </form>
+                    {% else %}
+                        <div class="shopping-summary__unavailable">
+                            Falta disponibilizar o arquivo digital de um ou mais ebooks para concluir.
+                        </div>
+                    {% endif %}
+                    <a class="shopping-summary__continue" href="{% url 'product:list' %}">
+                        Voltar ao catálogo
+                    </a>
+                </aside>
+            </div>
+        {% else %}
+            <div class="shopping-empty">
+                <span class="shopping-empty__icon" aria-hidden="true">▱</span>
+                <h2>Seu carrinho está vazio</h2>
+                <p>Explore a biblioteca e adicione os ebooks que gostaria de ler.</p>
+                <a class="button button--dark" href="{% url 'product:list' %}">Explorar ebooks <span aria-hidden="true">↗</span></a>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

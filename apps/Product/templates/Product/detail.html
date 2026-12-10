@@ -5,7 +5,7 @@
 {% block meta_description %}{{ ebook.description|truncatechars:155 }}{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/catalog.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/catalog.css' %}?v=3">
 {% endblock %}
 
 {% block content %}
@@ -25,10 +25,23 @@
                 <p class="ebook-detail__description">{{ ebook.description|linebreaksbr }}</p>
                 <div class="ebook-detail__purchase">
                     <strong>R$ {{ ebook.price|floatformat:2 }}</strong>
-                    <p>Formato digital · Acesso após a confirmação da compra</p>
-                    <button class="button button--dark" type="button" disabled>
-                        Em breve <span aria-hidden="true">↗</span>
-                    </button>
+                    <p>Formato digital · Disponível para acessar após a compra</p>
+                    <div class="ebook-detail__actions">
+                        <form method="post" action="{% url 'shopping:add_to_cart' ebook.slug %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button class="button button--dark" type="submit">
+                                Adicionar ao carrinho <span aria-hidden="true">↗</span>
+                            </button>
+                        </form>
+                        <form method="post" action="{% url 'shopping:add_to_favorites' ebook.slug %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button class="button button--light" type="submit">
+                                <span aria-hidden="true">♡</span> Favoritar
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>

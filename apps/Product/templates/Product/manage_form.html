@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} | Ebooks Company{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/product-admin.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+    <section class="product-admin product-admin--form" aria-labelledby="product-form-title">
+        <a class="product-admin__back" href="{% url 'product:manage' %}">← Voltar para ebooks</a>
+        <header class="product-admin__heading product-admin__heading--form">
+            <div>
+                <span class="eyebrow eyebrow--primary">Área administrativa</span>
+                <h1 id="product-form-title">{{ page_title }}</h1>
+                <p>Preencha os dados que serão exibidos no catálogo da loja.</p>
+            </div>
+        </header>
+
+        <form class="product-admin__form" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="product-admin__errors" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <p class="product-admin__digital-help">
+            Envie o arquivo que será liberado na biblioteca do cliente após a confirmação do pagamento.
+            Sem o arquivo digital, o ebook não poderá ser comprado.
+            </p>
+            <div class="product-admin__form-grid">
+                {% for field in form %}
+                    {% if field.name == "description" %}
+                        <div class="admin-field admin-field--wide">
+                    {% elif field.name == "is_active" %}
+                        <div class="admin-field admin-field--wide admin-field--checkbox">
+                    {% else %}
+                        <div class="admin-field">
+                    {% endif %}
+                        {% if field.name == "is_active" %}
+                            <label class="admin-field__check-label" for="{{ field.id_for_label }}">
+                                {{ field }} <span>{{ field.label }}</span>
+                            </label>
+                        {% else %}
+                            {{ field.label_tag }}
+                            {{ field }}
+                        {% endif %}
+                        {% if field.help_text %}<small class="admin-field__help">{{ field.help_text }}</small>{% endif %}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <footer class="product-admin__form-footer">
+                <a class="button button--light" href="{% url 'product:manage' %}">Cancelar</a>
+                <button class="button button--dark" type="submit">{{ submit_label }}</button>
+            </footer>
+        </form>
+    </section>
+{% endblock %}

@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Minha conta | Ebooks Company{% endblock %}
+{% block meta_description %}Gerencie seus dados e configurações da conta Ebooks Company.{% endblock %}
+{% block main_class %}account-main{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/users.css' %}?v=3">
+{% endblock %}
+
+{% block content %}
+    <section class="account-page" aria-labelledby="account-title">
+        <header class="account-heading">
+            <div class="account-heading__copy">
+                <span class="account-eyebrow">Área do leitor</span>
+                <h1 id="account-title">Minha <span>conta.</span></h1>
+                <p>Gerencie seus dados para deixar suas próximas leituras ainda mais simples.</p>
+            </div>
+            <a class="account-back-link text-link" href="{% url 'product:list' %}">
+                Explorar ebooks <span aria-hidden="true">↗</span>
+            </a>
+        </header>
+
+        <form class="account-form" method="post">
+            {% csrf_token %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="account-notice" role="status">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            {% if form.non_field_errors %}
+                <div class="account-errors" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="account-form__identity">
+                <span class="account-avatar" aria-hidden="true">
+                    {{ user.first_name|default:user.username|first|upper }}
+                </span>
+                <div>
+                    <strong>{{ user.get_full_name|default:user.username }}</strong>
+                    <span>{{ user.email|default:"Complete seus dados para personalizar sua conta" }}</span>
+                </div>
+                <span class="account-form__username">@{{ user.username }}</span>
+            </div>
+
+            <section class="account-section" id="dados-pessoais" aria-labelledby="personal-title">
+                <header class="account-section__heading">
+                    <span class="account-section__number">01</span>
+                    <div>
+                        <h2 id="personal-title">Informações pessoais</h2>
+                        <p>Seus dados de contato e identificação.</p>
+                    </div>
+                </header>
+
+                <div class="account-form__grid">
+                    <div class="account-field">
+                        {{ form.first_name.label_tag }}
+                        {{ form.first_name }}
+                        {{ form.first_name.errors }}
+                    </div>
+                    <div class="account-field">
+                        {{ form.last_name.label_tag }}
+                        {{ form.last_name }}
+                        {{ form.last_name.errors }}
+                    </div>
+                    <div class="account-field">
+                        {{ form.email.label_tag }}
+                        {{ form.email }}
+                        {{ form.email.errors }}
+                    </div>
+                    <div class="account-field">
+                        {{ form.phone.label_tag }}
+                        {{ form.phone }}
+                        {{ form.phone.errors }}
+                    </div>
+                    <div class="account-field">
+                        {{ form.cpf.label_tag }}
+                        {{ form.cpf }}
+                        {{ form.cpf.errors }}
+                        <span class="account-field__hint">Opcional; usado para dados fiscais da compra.</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="account-section" id="endereco" aria-labelledby="address-title">
+                <header class="account-section__heading">
+                    <span class="account-section__number">02</span>
+                    <div>
+                        <h2 id="address-title">Endereço de entrega</h2>
+                        <p>Salve seus dados para facilitar o preenchimento em futuras compras.</p>
+                    </div>
+                </header>
+
+                <div class="account-form__grid">
+                    <div class="account-field">
+                        {{ form.postal_code.label_tag }}
+                        {{ form.postal_code }}
+                        {{ form.postal_code.errors }}
+                    </div>
+                    <div class="account-field">
+                        {{ form.street.label_tag }}
+                        {{ form.street }}
+                        {{ form.street.errors }}
+                    </div>
+                    <div class="account-field">
+                        {{ form.address_number.label_tag }}
+                        {{ form.address_number }}
+                        {{ form.address_number.errors }}
+                    </div>
+                    <div class="account-field">
+                        {{ form.address_complement.label_tag }}
+                        {{ form.address_complement }}
+                        {{ form.address_complement.errors }}
+                    </div>
+                    <div class="account-field">
+                        {{ form.neighborhood.label_tag }}
+                        {{ form.neighborhood }}
+                        {{ form.neighborhood.errors }}
+                    </div>
+                    <div class="account-field">
+                        {{ form.city.label_tag }}
+                        {{ form.city }}
+                        {{ form.city.errors }}
+                    </div>
+                    <div class="account-field">
+                        {{ form.state.label_tag }}
+                        {{ form.state }}
+                        {{ form.state.errors }}
+                    </div>
+                    <div class="account-field">
+                        <label for="account-country">País</label>
+                        <input id="account-country" value="Brasil" readonly>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="account-form__footer">
+                <p>Seus dados são usados somente para a sua conta e para facilitar suas compras.</p>
+                <button class="button button--dark" type="submit">
+                    Salvar alterações <span aria-hidden="true">↗</span>
+                </button>
+            </footer>
+        </form>
+    </section>
+{% endblock %}

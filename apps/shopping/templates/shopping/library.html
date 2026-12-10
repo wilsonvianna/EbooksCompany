@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Minha biblioteca | Ebooks Company{% endblock %}
+{% block meta_description %}Acesse os ebooks digitais que você comprou.{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/shopping.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+    <section class="shopping-page" aria-labelledby="library-title">
+        <header class="shopping-heading">
+            <span class="eyebrow eyebrow--primary">Seus ebooks comprados</span>
+            <h1 id="library-title">Minha <span>biblioteca.</span></h1>
+            <p>Seus arquivos digitais ficam disponíveis aqui após a confirmação do pagamento.</p>
+        </header>
+
+        {% if purchased_items %}
+            <div class="library-list">
+                {% for item in purchased_items %}
+                    <article class="library-item">
+                        <span class="library-item__icon" aria-hidden="true">▤</span>
+                        <div class="library-item__details">
+                            <h2>{{ item.title }}</h2>
+                            <p>Compra confirmada em {{ item.order.paid_at|date:"d/m/Y" }} · Pedido {{ item.order.public_id|truncatechars:13 }}</p>
+                        </div>
+                        {% if item.ebook and item.ebook.digital_file %}
+                            <a class="button button--dark" href="{% url 'shopping:download_ebook' item.pk %}">
+                                Baixar ebook <span aria-hidden="true">↓</span>
+                            </a>
+                        {% else %}
+                            <span class="library-item__unavailable">Arquivo indisponível</span>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="shopping-empty">
+                <span class="shopping-empty__icon" aria-hidden="true">▤</span>
+                <h2>Sua biblioteca está esperando a primeira leitura</h2>
+                <p>Após um pagamento aprovado, o ebook será liberado automaticamente nesta página.</p>
+                <a class="button button--dark" href="{% url 'product:list' %}">Encontrar um ebook <span aria-hidden="true">↗</span></a>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

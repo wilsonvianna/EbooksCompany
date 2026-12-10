@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Excluir {{ ebook.title }} | Ebooks Company{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/product-admin.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+    <section class="product-admin product-admin--delete" aria-labelledby="delete-title">
+        <span class="product-admin__delete-icon" aria-hidden="true">!</span>
+        <span class="eyebrow eyebrow--primary">Atenção</span>
+        <h1 id="delete-title">Excluir este ebook?</h1>
+        <p>O ebook <strong>{{ ebook.title }}</strong> será removido permanentemente do catálogo.</p>
+        <form method="post" class="product-admin__delete-actions">
+            {% csrf_token %}
+            <a class="button button--light" href="{% url 'product:manage' %}">Cancelar</a>
+            <button class="button product-admin__danger-button" type="submit">Sim, excluir ebook</button>
+        </form>
+    </section>
+{% endblock %}

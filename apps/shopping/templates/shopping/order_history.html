@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Meus pedidos | Ebooks Company{% endblock %}
+{% block meta_description %}Acompanhe seus pedidos e pagamentos de ebooks.{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/shopping.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+    <section class="shopping-page" aria-labelledby="orders-title">
+        <header class="shopping-heading">
+            <span class="eyebrow eyebrow--primary">Sua conta</span>
+            <h1 id="orders-title">Meus <span>pedidos.</span></h1>
+            <p>Acompanhe o status dos pagamentos e acesse os detalhes de cada compra.</p>
+        </header>
+
+        {% if orders %}
+            <div class="order-history">
+                {% for order in orders %}
+                    <a class="order-history__card" href="{% url 'shopping:order_result' order.public_id %}">
+                        <div>
+                            <span class="eyebrow eyebrow--primary">Pedido {{ order.public_id|truncatechars:13 }}</span>
+                            <strong>{{ order.created_at|date:"d/m/Y H:i" }}</strong>
+                            <small>{{ order.items.count }} ebook(s)</small>
+                        </div>
+                        <span class="purchase-order__status purchase-order__status--{{ order.status }}">
+                            {{ order.get_status_display }}
+                        </span>
+                        <strong class="order-history__total">R$ {{ order.total|floatformat:2 }}</strong>
+                        <span class="order-history__arrow" aria-hidden="true">↗</span>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="shopping-empty">
+                <span class="shopping-empty__icon" aria-hidden="true">▤</span>
+                <h2>Você ainda não fez pedidos</h2>
+                <p>Quando você finalizar uma compra, poderá acompanhar o status por aqui.</p>
+                <a class="button button--dark" href="{% url 'product:list' %}">Explorar ebooks <span aria-hidden="true">↗</span></a>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

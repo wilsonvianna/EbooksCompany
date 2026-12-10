@@ -10,7 +10,10 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -40,6 +43,8 @@ INSTALLED_APPS = [
 
     'apps.EbooksPages',
     'apps.Product',
+    'apps.users',
+    'apps.shopping',
 ]
 
 MIDDLEWARE = [
@@ -64,6 +69,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'apps.shopping.context_processors.shopping_counts',
             ],
         },
     },
@@ -120,6 +126,18 @@ STATIC_ROOT = BASE_DIR / 'staticfiles' # Para produção / collectstatic
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Digital products stay outside MEDIA_ROOT and are served only after purchase verification.
+PRIVATE_EBOOK_ROOT = BASE_DIR / 'private_ebooks'
+MERCADO_PAGO_ACCESS_TOKEN = os.environ.get('MERCADO_PAGO_ACCESS_TOKEN', '')
+MERCADO_PAGO_WEBHOOK_SECRET = os.environ.get('MERCADO_PAGO_WEBHOOK_SECRET', '')
+MERCADO_PAGO_NOTIFICATION_URL = os.environ.get('MERCADO_PAGO_NOTIFICATION_URL', '')
+_mercado_pago_sandbox = os.environ.get('MERCADO_PAGO_SANDBOX', 'true').strip().lower()
+if _mercado_pago_sandbox not in {'true', 'false', '1', '0', 'yes', 'no'}:
+    raise ImproperlyConfigured(
+        'MERCADO_PAGO_SANDBOX deve ser true/false, 1/0 ou yes/no.'
+    )
+MERCADO_PAGO_SANDBOX = _mercado_pago_sandbox in {'true', '1', 'yes'}
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

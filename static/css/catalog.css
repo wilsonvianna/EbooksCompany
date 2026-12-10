@@ -156,6 +156,39 @@
     font-size: 16px;
 }
 
+.ebook-card__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.ebook-card__actions form {
+    margin: 0;
+}
+
+.ebook-card__actions form:first-child .button {
+    width: 100%;
+}
+
+.ebook-card__actions .button {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.ebook-card__favorite {
+    border-color: #eee8e8;
+}
+
+.ebook-card__favorite span {
+    color: var(--color-primary);
+    font-size: 16px;
+    line-height: 1;
+}
+
 .ebook-card .button,
 .ebook-detail .button,
 .catalog-pagination .button,
@@ -298,6 +331,27 @@
 .ebook-detail__purchase .button:disabled {
     opacity: 0.64;
     cursor: not-allowed;
+}
+
+.ebook-detail__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.ebook-detail__actions form {
+    margin: 0;
+}
+
+.ebook-detail__actions .button {
+    min-height: 40px;
+    padding: 0 15px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.ebook-detail__actions .button--light {
+    border: 1px solid #eee8e8;
 }
 
 @media (max-width: 800px) {

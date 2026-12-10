@@ -125,7 +125,8 @@ button:focus-visible {
 
 .site-nav__links > a,
 .site-nav__dropdown-toggle,
-.site-nav__cart {
+.site-nav__cart,
+.site-nav__favorites {
     padding: 8px 0;
     border: 0;
     color: #55556c;
@@ -137,8 +138,55 @@ button:focus-visible {
 }
 
 .site-nav__links > a:hover,
+.site-nav__cart:hover,
+.site-nav__favorites:hover,
 .site-nav__dropdown-toggle:hover {
     color: var(--color-primary);
+}
+
+.site-nav__count {
+    display: inline-grid;
+    min-width: 17px;
+    height: 17px;
+    margin-left: 3px;
+    padding: 0 4px;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--color-primary-dark);
+    background: var(--color-primary-soft);
+    font-size: 9px;
+    font-weight: 750;
+}
+
+.site-messages {
+    position: relative;
+    z-index: 4;
+    width: min(1120px, calc(100% - 48px));
+    margin: 16px auto 0;
+}
+
+.site-message {
+    position: relative;
+    margin: 0 0 8px;
+    padding: 12px 42px 12px 15px;
+    border: 1px solid #d5e9d8;
+    border-radius: 10px;
+    color: #2f6840;
+    background: #f0f8f1;
+    font-size: 12px;
+}
+
+.site-message--info {
+    border-color: #d7e5f3;
+    color: #315b7e;
+    background: #f1f7fc;
+}
+
+.site-message .btn-close {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
 }
 
 .site-nav__dropdown {
@@ -254,25 +302,86 @@ button:focus-visible {
 }
 
 .site-nav__account {
+    position: relative;
     gap: 9px;
     color: #55556c;
     font-size: 11px;
     white-space: nowrap;
 }
 
-.site-nav__account form {
+.site-nav__account > form {
     margin: 0;
 }
 
-.site-nav__logout {
-    padding: 7px 10px;
-    border: 0;
+.site-nav__greeting {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
     border-radius: 999px;
-    color: #fff;
-    background: var(--color-ink-strong);
-    font-size: 10px;
+    color: #55556c;
+    background: #fff7f5;
+    font-size: 11px;
     font-weight: 700;
+    line-height: 1.2;
     cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.site-nav__greeting:hover,
+.site-nav__greeting[aria-expanded="true"] {
+    color: var(--color-primary-dark);
+    background: var(--color-primary-soft);
+}
+
+.site-nav__account .dropdown-menu {
+    min-width: 180px;
+    padding: 8px;
+    border: 1px solid #f1e4e5;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 14px 28px rgb(24 24 61 / 10%);
+}
+
+.site-nav__account .dropdown-item {
+    padding: 9px 10px;
+    border-radius: 7px;
+    color: #55556c;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.site-nav__account .dropdown-item:hover {
+    color: var(--color-primary-dark);
+    background: var(--color-primary-soft);
+}
+
+.site-nav__account .dropdown-divider {
+    margin: 5px 0;
+}
+
+.site-nav__account .dropdown-item.site-nav__logout {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 7px;
+    color: #55556c;
+    background: transparent;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.site-nav__account .dropdown-item.site-nav__logout:hover {
+    color: var(--color-primary-dark);
+    background: var(--color-primary-soft);
 }
 
 .site-nav__toggle {
@@ -486,7 +595,8 @@ button:focus-visible {
 
     .site-nav__links > a,
     .site-nav__dropdown-toggle,
-    .site-nav__cart {
+    .site-nav__cart,
+    .site-nav__favorites {
         display: block;
         width: 100%;
         padding: 12px 0;

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Pedido {{ order.public_id|truncatechars:13 }} | Ebooks Company{% endblock %}
+{% block meta_description %}Status do seu pedido de ebooks digitais.{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/shopping.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+    <section class="shopping-page purchase-page" aria-labelledby="order-result-title">
+        {% if order.status == "paid" %}
+            <div class="purchase-result purchase-result--success">
+                <span class="purchase-result__icon" aria-hidden="true">✓</span>
+                <span class="eyebrow eyebrow--primary">Pagamento confirmado</span>
+                <h1 id="order-result-title">Sua leitura está <span>liberada.</span></h1>
+                <p>O Mercado Pago confirmou o pagamento. Seus ebooks já estão na sua biblioteca digital.</p>
+                <a class="button button--dark" href="{% url 'shopping:library' %}">
+                    Acessar minha biblioteca <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        {% elif order.status == "rejected" %}
+            <div class="purchase-result purchase-result--attention">
+                <span class="purchase-result__icon" aria-hidden="true">!</span>
+                <span class="eyebrow eyebrow--primary">Pagamento não aprovado</span>
+                <h1 id="order-result-title">Não foi possível confirmar <span>o pagamento.</span></h1>
+                <p>Seu pedido continua salvo. Volte ao carrinho e tente novamente ou escolha outra forma de pagamento no Mercado Pago.</p>
+                <a class="button button--dark" href="{% url 'shopping:cart' %}">Voltar ao carrinho</a>
+            </div>
+        {% elif order.status == "cancelled" %}
+            <div class="purchase-result purchase-result--attention">
+                <span class="purchase-result__icon" aria-hidden="true">×</span>
+                <span class="eyebrow eyebrow--primary">Pagamento cancelado</span>
+                <h1 id="order-result-title">Seu pedido não foi <span>finalizado.</span></h1>
+                <p>Os ebooks continuam no seu carrinho. Você pode tentar novamente quando quiser.</p>
+                <a class="button button--dark" href="{% url 'shopping:cart' %}">Voltar ao carrinho</a>
+            </div>
+        {% elif order.status == "refunded" %}
+            <div class="purchase-result purchase-result--attention">
+                <span class="purchase-result__icon" aria-hidden="true">↺</span>
+                <span class="eyebrow eyebrow--primary">Pedido reembolsado</span>
+                <h1 id="order-result-title">Este pedido foi <span>reembolsado.</span></h1>
+                <p>O acesso aos arquivos deste pedido não está disponível enquanto o pagamento estiver reembolsado.</p>
+                <a class="button button--dark" href="{% url 'shopping:order_history' %}">Ver meus pedidos</a>
+            </div>
+        {% elif order.status == "error" %}
+            <div class="purchase-result purchase-result--attention">
+                <span class="purchase-result__icon" aria-hidden="true">!</span>
+                <span class="eyebrow eyebrow--primary">Checkout indisponível</span>
+                <h1 id="order-result-title">Não foi possível iniciar <span>o pagamento.</span></h1>
+                <p>Seu pedido foi registrado, mas a conexão com o Mercado Pago não foi iniciada. Verifique a configuração da loja ou tente novamente mais tarde.</p>
+                <a class="button button--dark" href="{% url 'shopping:cart' %}">Voltar ao carrinho</a>
+            </div>
+        {% else %}
+            <div class="purchase-result purchase-result--pending">
+                <span class="purchase-result__icon" aria-hidden="true">…</span>
+                <span class="eyebrow eyebrow--primary">Aguardando confirmação</span>
+                <h1 id="order-result-title">Estamos confirmando <span>seu pagamento.</span></h1>
+                <p>O Mercado Pago pode levar alguns instantes para confirmar. Atualize esta página para consultar o status mais recente.</p>
+                <a class="button button--dark" href="{% url 'shopping:order_result' order.public_id %}">
+                    Atualizar status <span aria-hidden="true">↻</span>
+                </a>
+            </div>
+        {% endif %}
+
+        <div class="purchase-order">
+            <div class="purchase-order__heading">
+                <div>
+                    <span class="eyebrow eyebrow--primary">Resumo da compra</span>
+                    <h2>Pedido {{ order.public_id|truncatechars:13 }}</h2>
+                </div>
+                <span class="purchase-order__status purchase-order__status--{{ order.status }}">
+                    {{ order.get_status_display }}
+                </span>
+            </div>
+            {% for item in order.items.all %}
+                <div class="purchase-order__item">
+                    <span>{{ item.title }}</span>
+                    <strong>R$ {{ item.unit_price|floatformat:2 }}</strong>
+                </div>
+            {% endfor %}
+            <div class="purchase-order__total">
+                <span>Total do pedido</span>
+                <strong>R$ {{ order.total|floatformat:2 }}</strong>
+            </div>
+            <p class="purchase-order__delivery">
+                <span aria-hidden="true">▣</span>
+                Entrega digital: após a aprovação, acesse <a href="{% url 'shopping:library' %}">Minha biblioteca</a>
+                e baixe seus arquivos nesta conta.
+            </p>
+        </div>
+    </section>
+{% endblock %}

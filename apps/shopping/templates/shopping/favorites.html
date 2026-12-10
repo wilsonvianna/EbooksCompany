@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Meus favoritos | Ebooks Company{% endblock %}
+{% block meta_description %}Veja os ebooks que você salvou como favoritos.{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/catalog.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'css/shopping.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+    <section class="shopping-page" aria-labelledby="favorites-title">
+        <header class="shopping-heading">
+            <span class="eyebrow eyebrow--primary">Guardados para depois</span>
+            <h1>Meus <span id="favorites-title">favoritos.</span></h1>
+            <p>Uma lista de ideias e leituras que chamaram sua atenção.</p>
+        </header>
+
+        {% if favorite_items %}
+            <div class="favorites-grid">
+                {% for favorite in favorite_items %}
+                    <article class="ebook-card favorite-card">
+                        <a class="ebook-card__cover" href="{% url 'product:detail' favorite.ebook.slug %}">
+                            {% if favorite.ebook.cover %}
+                                <img src="{{ favorite.ebook.cover.url }}" alt="Capa do ebook {{ favorite.ebook.title }}">
+                            {% else %}
+                                <img src="{% static 'images/ebook-cover.svg' %}" alt="">
+                            {% endif %}
+                            <span class="ebook-card__category">{{ favorite.ebook.get_category_display }}</span>
+                        </a>
+                        <div class="ebook-card__body">
+                            <h2><a href="{% url 'product:detail' favorite.ebook.slug %}">{{ favorite.ebook.title }}</a></h2>
+                            <p>{{ favorite.ebook.description|truncatewords:20 }}</p>
+                            <div class="ebook-card__footer">
+                                <strong>R$ {{ favorite.ebook.price|floatformat:2 }}</strong>
+                                <a class="button button--dark" href="{% url 'product:detail' favorite.ebook.slug %}">
+                                    Ver ebook <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                            <div class="favorite-card__actions">
+                                <form method="post" action="{% url 'shopping:add_to_cart' favorite.ebook.slug %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{% url 'shopping:favorites' %}">
+                                    <button class="button button--dark" type="submit">Adicionar ao carrinho</button>
+                                </form>
+                                <form method="post" action="{% url 'shopping:remove_from_favorites' favorite.pk %}">
+                                    {% csrf_token %}
+                                    <button class="favorite-card__remove" type="submit">Remover dos favoritos</button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="shopping-empty">
+                <span class="shopping-empty__icon" aria-hidden="true">♡</span>
+                <h2>Você ainda não salvou favoritos</h2>
+                <p>Use “Favoritar” em um ebook para encontrá-lo aqui depois.</p>
+                <a class="button button--dark" href="{% url 'product:list' %}">Explorar ebooks <span aria-hidden="true">↗</span></a>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}
